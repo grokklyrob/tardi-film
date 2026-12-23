@@ -11,33 +11,45 @@
 Open an empty folder in Codex, Claude Code, Cursor or another coding agent with terminal access. Drop in your song or point the agent to a local file. **Copy this prompt** to start with the music alone.
 
 ```text
-Help me direct a short film around my song. I may have no images
-or footage yet. Ask me for the track and my idea first. If I have
-no concept, suggest three treatments after studying the music.
+Help me direct an original short music film around my song. I may
+have no images or footage yet. I want the performance, camera, cuts
+and composited GLSL shaders to respond to the music together.
 
 Clone https://github.com/grokklyrob/tardi-film.git into toolkit/
-if it isn't here already. Read its AGENTS.md, START_HERE.md and
+if it isn't already here. Read its AGENTS.md, START_HERE.md and
 .agents/skills/tardi-film/SKILL.md, including the direction and shader
-guides. Keep my film in a separate folder beside toolkit/. Record
-decisions in CURRENT.md and the next test in ROADMAP.md.
+guides. Run toolkit commands from that checkout. Keep my film in a
+separate folder beside it.
 
-1. Map the song. Use tardi drive to measure bass, mids and treble.
-   Mark kicks, clicks, breaths, lyrics, breaks and changes in texture.
-   Ask me about cues you can't hear or identify confidently.
-2. Build a cue sheet with time, frame, sound, what moves in the shot
-   and what the shader does. Let some movements anticipate the beat
-   and others answer it late. Leave room for stillness.
-3. Plan the performance, lighting, shot list and cuts. Use my footage
-   if available. Otherwise help me develop Midjourney prompts and
-   image-to-video directions for the shots we need.
-4. Design a GLSL effect that belongs in the scene. Choose where it
-   attaches, how it follows the subject and how each sound changes
-   its shape, motion or light. Composite it over the moving footage.
-5. Test one short passage with the real song. Show me the clean shot
-   and the composite in sync. Wait for my feedback before expanding
-   to the full cut. Preserve approved versions and verify the final
-   picture, sound and timing.
+Start by asking for my track and any idea I have in mind. If I'm
+unsure, study the song and pitch three distinct treatments. Choose
+the duration and framing with me. Give the film its own visual
+language. Avoid generic AI imagery and conventional music visualizers.
 
+1. Map the music. Run uv run tardi drive to measure bass, mids and
+   treble. Listen for individual hits, syncopation, vocal inflections,
+   breaths, texture changes and silence. Flag cues you can't verify.
+
+2. Build a cue sheet with time, frame, sound, action in the shot and
+   shader response. A glance might anticipate a click while a ripple
+   arrives just after it. Decide where stillness has more impact.
+
+3. Direct the footage. Plan lighting, gestures, camera movement and
+   cuts around those cues. Use my footage or help me write Midjourney
+   prompts and image-to-video directions for the shots we need.
+
+4. Design a custom audio-reactive GLSL shader that behaves like a
+   living participant. Choose a mathematical form that fits the idea.
+   Show how it attaches to the subject, reacts to motion, catches
+   light and changes shape as the song evolves. Composite it into
+   the moving shot with convincing contact and depth.
+
+5. Test one short passage with the real song. Show the clean shot
+   and composite side by side in sync. Wait for my feedback before
+   building the full cut. Verify the final picture, sound and timing.
+
+Keep decisions in CURRENT.md and the next test in ROADMAP.md. Save
+numbered recipes and renders so we can return to any approved cut.
 Ask before uploading my material, spending money or publishing.
 ```
 
