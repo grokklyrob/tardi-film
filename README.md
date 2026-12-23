@@ -8,7 +8,9 @@
 
 ## Start here
 
-**With an agent** · Open the checkout in your coding agent. Paste this request.
+**Starting with an idea?** Open an empty folder in your coding agent and [copy the starting prompt](START_HERE.md#start-from-an-empty-folder). You can begin before you have images, footage or music.
+
+**Remix the demo** · Open the checkout in your coding agent. Paste this request.
 
 > Read START_HERE.md and the bundled TARDI film skill. Render Halation locally. Make a second cut with the thread on the first beat, compare the opening two seconds with the original and verify both exports. Keep the examples intact and use no paid services.
 
