@@ -4,7 +4,7 @@
 
 ![Four frames from Soft Fault. A translucent gold earring opens, a red fan rises, gold threads feel a swelling cheek, and optical fibers rush toward the lens.](docs/soft-fault.jpg)
 
-*Soft Fault* · 35.2 seconds · The film that inspired TARDI. On the opening clicks, Vela’s eyes shift. On a low kick, the pendant grows legs. When her cheek swells, 32 gold threads reach out to feel it.
+*Soft Fault* · 35.2 seconds · The film that inspired TARDI. On the opening clicks, Vela’s eyes shift. On a low kick, the pendant grows legs. When her cheek swells, 32 gold threads reach out to feel it. [Film credits](#soft-fault-credits)
 
 ## Start with your song
 
@@ -96,6 +96,17 @@ Substitute paths to your files. The music sets the length. Use a clip at least a
 - **Renderer** uses Python 3.11–3.14, ModernGL, NumPy, SciPy and PyAV with H.264 and AAC encoders. The checkout selects Python 3.13. Initial installation downloads dependencies. With an existing compatible virtual environment, `python -m pip install -e .` also installs the `tardi` command.
 - **Graphics** needs desktop OpenGL 3.3. Run `uv run tardi doctor`. For headless Ubuntu, install `libegl1 libegl-mesa0 libgl1-mesa-dri` and try `LIBGL_ALWAYS_SOFTWARE=1 uv run tardi doctor`. On Windows use a current vendor GPU driver. Use a local disk supporting hard links for exports. On machines without desktop GL, try the browser playground.
 - **Scope** is short SDR edits with hard cuts, manual anchor keys and a single music master. Use your own tracker for automatic landmark data. This release contains an original example and production techniques developed during *Soft Fault*. The full film and its production assets are separate.
+
+## Soft Fault credits
+
+These credits describe the making of *Soft Fault*. The [Halation demo](examples/halation/film.json) runs locally without any of the film’s generation services.
+
+- **Movement** · [VisualFrisson](https://github.com/VisualFrisson) inspired the timing of the cheek transformation and the way each gesture begins as the previous one releases. The reference contributed no footage or audio.
+- **Portrait and performance** · [Midjourney](https://www.midjourney.com/) supplied Vela’s starting portrait. [Pika H3 Flex](https://dev.pika.art/models/pika/pika-h3-flex/reference-to-video) supplied most of the moving footage. One [HappyWan](https://fal.ai/models/alibaba/happy-wan/reference-to-video) take via fal formed the base of the six-second fabric transformation and cheek sequence. [Meta Muse Video 2](https://fal.ai/models/meta/muse-video-2/reference-to-video) via fal supplied the final four seconds, including the finger snap.
+- **Music** · The score, *Vigil*, began with a [Suno](https://suno.com/) take. Custom Python and C++ processing added percussion, bass and a synthesized choir.
+- **Effects and editing** · Custom Python, C++, [OpenCV](https://github.com/opencv/opencv) and GLSL handled facial deformation, tracking, lighting and audio-reactive compositing. [FFmpeg](https://ffmpeg.org/) handled encoding and media checks. [OpenAI Codex](https://openai.com/codex/) and [Claude Opus 5.6](https://www.anthropic.com/claude/opus) assisted development in [T3 Code](https://t3.codes/).
+
+**Research and experiments** · Thanks to SYSTMS for [ComfyUI-SYSTMS-Pose](https://github.com/systms-ai/ComfyUI-SYSTMS-Pose). We tested its facial motion and lip-sync tools, then compared motion guides using [ComfyUI](https://github.com/Comfy-Org/ComfyUI) and [Wan 2.1 VACE](https://github.com/ali-vilab/VACE). The finished film used a custom pressure model for the fingertip contact. The local Wan test renders stayed out of the final cut.
 
 ## Ownership
 
