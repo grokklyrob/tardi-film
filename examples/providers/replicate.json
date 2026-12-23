@@ -1,0 +1,7 @@
+{
+  "provider": "replicate",
+  "model": "minimax/video-01",
+  "input": {
+    "prompt": "A single uninterrupted shot. A dark polished shell drifts from right to left in shallow water at sunset. A small wave rolls the shell upright. Lock the camera. Keep the upper half of the image empty."
+  }
+}

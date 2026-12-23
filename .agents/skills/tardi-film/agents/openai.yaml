@@ -1,0 +1,4 @@
+interface:
+  display_name: "TARDI Film"
+  short_description: "Direct, render and check music-led shorts with GLSL"
+  default_prompt: "Use $tardi-film to turn my music and video into a short film. Show me a local motion test before we consider paid generation."

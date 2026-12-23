@@ -1,0 +1,21 @@
+[project]
+name = "tardi-film"
+version = "0.1.0"
+description = "Music-led filmmaking with editable shaders and frame-accurate recipes"
+requires-python = ">=3.11,<3.15"
+dependencies = ["av>=15,<20", "moderngl>=5.10,<6", "numpy>=1.26,<3", "scipy>=1.12,<2"]
+readme = "README.md"
+license = "MIT"
+
+[project.scripts]
+tardi = "tardi.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tardi"]
+
+[tool.setuptools.package-data]
+tardi = ["*.glsl"]

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TARDI · Shader playground</title>
+  <link href="studio.css" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 46 34" aria-hidden="true"><path d="M0 3H46M3 10H43M10 17H36M15 24H31M20 31H26" stroke="currentColor" stroke-width="5"/></svg>TARDI</div>
+  <div class="label">Shader playground</div>
+  <button id="help" class="plain">How to render ↗</button>
+</header>
+<main>
+  <section class="monitor" aria-label="Film preview">
+    <div class="monitor-head"><span id="format">9:16 &nbsp; / &nbsp; 24 fps</span><button id="bypass" aria-pressed="false">Bypass</button></div>
+    <div id="stage"><canvas id="film" width="540" height="960" aria-label="Preview. Click to place the shader."></canvas><div id="notice" role="alert" hidden></div></div>
+    <div class="transport">
+      <div class="rail"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="8" step=".001" value=".125" aria-label="Playhead"></div>
+      <div class="player">
+        <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button>
+        <span><output id="time">00:00.12</output> &nbsp;/&nbsp; <span id="total">00:08.00</span></span>
+        <button id="sound" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path id="soundLines" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="controls">
+    <div class="row title"><h1>Look study</h1><button id="reset" class="plain">Reset</button></div>
+    <div class="row file"><b>Picture</b><label class="file-pick"><input id="picture" type="file" accept="video/*"><span id="pictureName">Halation</span> ＋</label></div>
+    <div class="row file"><b>Music</b><label class="file-pick"><input id="music" type="file" accept="audio/*"><span id="musicName">Original score</span> ＋</label></div>
+    <div class="row section"><h2>Material</h2><label class="color"><span id="hex">#FFCA82</span><input type="color" id="tint" value="#ffca82" aria-label="Tint"></label></div>
+    <div class="looks">
+      <button data-look="iris" aria-pressed="true"><canvas width="180" height="114"></canvas>Iris</button>
+      <button data-look="thread" aria-pressed="false"><canvas width="180" height="114"></canvas>Thread</button>
+      <button data-look="orbit" aria-pressed="false"><canvas width="180" height="114"></canvas>Orbit</button>
+    </div>
+    <div class="sliders">
+      <label>Size<input id="size" type="range" min=".1" max="2" value=".92" step=".01"><output></output></label>
+      <label>Reaction<input id="gain" type="range" min="0" max="3" value="1" step=".01"><output></output></label>
+      <label>Mix<input id="mix" type="range" min="0" max="1" value="1" step=".01"><output></output></label>
+    </div>
+    <div class="row section"><h2>Anchor</h2><button id="clear" class="plain">Center</button></div>
+    <p id="hint">Click the picture to reposition. Shift-click to keyframe.</p>
+    <div class="row position"><output id="position"></output><button class="plain" id="key">+ Add key</button></div>
+    <div class="actions"><button id="still">Save still</button><button id="save">Save recipe ↓</button></div>
+    <small>Local processing · Your media stays on this device</small>
+  </section>
+</main>
+<dialog id="guide">
+ <form method="dialog"><button class="plain">Close ×</button></form>
+ <h2>Render this look</h2>
+ <p>This is a single-shot study. Choose a clip and a soundtrack, then click the picture to place the effect. Drag the playhead and shift-click to animate the anchor. Bypass affects the preview only.</p>
+ <p>Save the recipe as <code>film.json</code> in a new folder under <code>work/</code>, for example <code>work/test/</code>. Put the original media beside it. For the built-in music, copy <code>examples/halation/score.wav</code> there.</p>
+ <p>From the repository root, with uv installed, run</p>
+ <pre>uv run tardi render work/test/film.json -o work/test/cut.mp4</pre>
+ <p>The export follows the song and holds the last picture if the clip ends early. Custom music uses a quick browser analysis. The renderer measures all three bands again from the source. Inspect the final MP4 before sharing.</p>
+</dialog>
+<audio id="track" src="../examples/halation/score.wav" preload="auto" loop></audio>
+<video id="take" hidden playsinline muted preload="auto"></video>
+<script src="bundle.js"></script><script src="studio.js"></script>
+</body></html>

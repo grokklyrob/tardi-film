@@ -1,0 +1,1 @@
+Read [AGENTS.md](AGENTS.md) and [START_HERE.md](START_HERE.md) before working. For filmmaking follow [.agents/skills/tardi-film/SKILL.md](.agents/skills/tardi-film/SKILL.md). Keep private work in work/. Use local rendering unless the user explicitly authorizes an external action.

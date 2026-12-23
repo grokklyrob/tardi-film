@@ -1,0 +1,24 @@
+name: Film checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  toolkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Mesa
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri
+      - run: uv sync --locked
+      - run: uv run tardi doctor
+      - run: uv run python -m unittest discover -s tests -v
+      - run: uv run python scripts/bundle.py --check
+      - run: uv run tardi demo
+      - run: uv run tardi verify work/halation.mp4

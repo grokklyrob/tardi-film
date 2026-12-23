@@ -1,0 +1,7 @@
+{
+  "provider": "fal",
+  "model": "fal-ai/wan/v2.2-a14b/text-to-video",
+  "input": {
+    "prompt": "One locked portrait shot. A white moth lands on a giant dark mirror above a calm copper sea. The wings close slowly and leave the right side of the glass empty. Soft side light, no cuts."
+  }
+}
