@@ -1,6 +1,6 @@
 # From a prompt to a film
 
-Use a coding agent that can read files and run terminal commands. Choose a starting point below. If you already have footage and music, [jump to the footage prompt](#direct-your-own-film).
+Use a coding agent that can read files and run terminal commands. If you have a track, [start with your song](README.md#start-with-your-song). If you already have footage and music, [jump to the footage prompt](#direct-your-own-film).
 
 ## Start from an empty folder
 

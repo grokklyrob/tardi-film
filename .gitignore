@@ -20,6 +20,7 @@
 *.gif
 !examples/halation/score.wav
 !docs/cover.jpg
+!docs/soft-fault.jpg
 .env*
 *.pem
 *.key

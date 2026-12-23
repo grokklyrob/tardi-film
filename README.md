@@ -1,18 +1,64 @@
 # TARDI
 
-**Direct a short film with your coding agent.** Give it a track and a shot. Cut on a breath, bend a strip of light on the kick, or keyframe a glass orbit across the frame. The edit lives in a small JSON file you can read and change.
+**Make a short film from your song.** Work with a coding agent to choreograph the footage, cut to the music and composite audio-reactive GLSL shaders into the shot.
 
-![Three moments from Halation. A folded iris, winding thread and glass orbit suspended over a red sun.](docs/cover.jpg)
+![Four frames from Soft Fault. A translucent gold earring opens, a red fan rises, gold threads feel a swelling cheek, and optical fibers rush toward the lens.](docs/soft-fault.jpg)
 
-*Halation* · 8 seconds · 4 shots · 1 original score. All three materials above come from the [editable shader](tardi/halation.glsl). The demo runs locally without a model account.
+*Soft Fault* · 35.2 seconds · The film that inspired TARDI. On the opening clicks, Vela’s eyes shift. On a low kick, the pendant grows legs. When her cheek swells, 32 gold threads reach out to feel it.
 
-## Start here
+## Start with your song
 
-**Starting with an idea?** Open an empty folder in your coding agent and [copy the starting prompt](START_HERE.md#start-from-an-empty-folder). You can begin before you have images, footage or music.
+Open an empty folder in Codex, Claude Code, Cursor or another coding agent with terminal access. Drop in your song or point the agent to a local file. **Copy this prompt** to start with the music alone.
 
-**Remix the demo** · Open the checkout in your coding agent. Paste this request.
+```text
+Help me direct a short film around my song. I may have no images
+or footage yet. Ask me for the track and my idea first. If I have
+no concept, suggest three treatments after studying the music.
 
-> Read START_HERE.md and the bundled TARDI film skill. Render Halation locally. Make a second cut with the thread on the first beat, compare the opening two seconds with the original and verify both exports. Keep the examples intact and use no paid services.
+Clone https://github.com/grokklyrob/tardi-film.git into toolkit/
+if it isn't here already. Read its AGENTS.md, START_HERE.md and
+.agents/skills/tardi-film/SKILL.md, including the direction and shader
+guides. Keep my film in a separate folder beside toolkit/. Record
+decisions in CURRENT.md and the next test in ROADMAP.md.
+
+1. Map the song. Use tardi drive to measure bass, mids and treble.
+   Mark kicks, clicks, breaths, lyrics, breaks and changes in texture.
+   Ask me about cues you can't hear or identify confidently.
+2. Build a cue sheet with time, frame, sound, what moves in the shot
+   and what the shader does. Let some movements anticipate the beat
+   and others answer it late. Leave room for stillness.
+3. Plan the performance, lighting, shot list and cuts. Use my footage
+   if available. Otherwise help me develop Midjourney prompts and
+   image-to-video directions for the shots we need.
+4. Design a GLSL effect that belongs in the scene. Choose where it
+   attaches, how it follows the subject and how each sound changes
+   its shape, motion or light. Composite it over the moving footage.
+5. Test one short passage with the real song. Show me the clean shot
+   and the composite in sync. Wait for my feedback before expanding
+   to the full cut. Preserve approved versions and verify the final
+   picture, sound and timing.
+
+Ask before uploading my material, spending money or publishing.
+```
+
+Still looking for a song? Use the [blank-folder prompt](START_HERE.md#start-from-an-empty-folder) to develop the concept, imagery and music together.
+
+## Give each sound a job
+
+| Cue | Direct the picture | Animate the shader |
+| --- | --- | --- |
+| Low kick | Cut on the instant a shoulder drops | Compress the form, then let it rebound |
+| Clicks | Shift the eyes before the head turns | Send a ripple from the attachment to the tip |
+| Whisper | Hold the close-up through a breath | Let a seam widen as the voice rises |
+| Silence | Let the performer stop | Let the last few strands settle one by one |
+
+TARDI measures three frequency bands eight times per frame. You and your agent mark individual hits, choose takes, time cuts and keyframe the effect over the subject. The renderer follows one continuous soundtrack through every cut.
+
+The included **Iris, Thread and Orbit** shaders are starting points. *Soft Fault* used custom tracking, masks and shader code for the ear attachment, cheek contact and optical finale. The [shader guide](.agents/skills/tardi-film/references/shader.md) explains how to build those interactions.
+
+## Try it without footage
+
+*Halation* is an eight-second example with four shots, three materials and an original score. [Watch the demo](https://github.com/grokklyrob/tardi-film/releases/download/v0.1.0/Halation.mp4) or [download the standalone playground](https://github.com/grokklyrob/tardi-film/releases/download/v0.1.0/TARDI-Playground-v0.1.0.zip). Both work without a model account.
 
 **With a browser** · Download or clone the whole repo. Open [web/index.html](web/index.html) **from disk** in a WebGL 2 browser. Press Play, swap the music or picture, choose a material and click to place it. Save a still or a recipe. The playground opens on one editable look. The command below renders the full four-shot example.
 
@@ -49,8 +95,8 @@ Substitute paths to your files. The music sets the length. Use a clip at least a
 - **Browser** needs WebGL 2 and support for your media formats. Use an H.264 MP4 and a PCM WAV for a simple interchange. No server is needed. The preview uses approximate analysis for imported music. Inspect the rendered cut for final timing.
 - **Renderer** uses Python 3.11–3.14, ModernGL, NumPy, SciPy and PyAV with H.264 and AAC encoders. The checkout selects Python 3.13. Initial installation downloads dependencies. With an existing compatible virtual environment, `python -m pip install -e .` also installs the `tardi` command.
 - **Graphics** needs desktop OpenGL 3.3. Run `uv run tardi doctor`. For headless Ubuntu, install `libegl1 libegl-mesa0 libgl1-mesa-dri` and try `LIBGL_ALWAYS_SOFTWARE=1 uv run tardi doctor`. On Windows use a current vendor GPU driver. Use a local disk supporting hard links for exports. On machines without desktop GL, try the browser playground.
-- **Scope** is short SDR edits with hard cuts, manual anchor keys and a single music master. Use your own tracker for automatic landmark data. This release contains an original example and production techniques developed during *Soft Fault*. The private film, its performers and its source media stay separate.
+- **Scope** is short SDR edits with hard cuts, manual anchor keys and a single music master. Use your own tracker for automatic landmark data. This release contains an original example and production techniques developed during *Soft Fault*. The full film and its production assets are separate.
 
 ## Ownership
 
-[MIT](LICENSE) covers this repository's original code, guides and Halation example, including the score. The score is synthesized by [scripts/score.py](scripts/score.py). The cover uses three frames from that demo. Bring media you have permission to use. Your footage and third-party services have their own terms. See [privacy and reporting](SECURITY.md).
+[MIT](LICENSE) covers this repository's original code, guides and Halation example, including the score. The score is synthesized by [scripts/score.py](scripts/score.py). The four *Soft Fault* stills are shown for reference and are excluded from the MIT license. Bring media you have permission to use. Your footage and third-party services have their own terms. See [privacy and reporting](SECURITY.md).
