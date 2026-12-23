@@ -1,14 +1,24 @@
 # TARDI
 
-**Make a short film from your song.** Work with a coding agent to choreograph the footage, cut to the music and composite audio-reactive GLSL shaders into the shot.
+**Make a short music film.** Bring a track or create one from scratch. Work with a coding agent to choreograph the footage, cut to the music and composite audio-reactive GLSL shaders into the shot.
 
 ![Four frames from Soft Fault. A translucent gold earring opens, a red fan rises, gold threads feel a swelling cheek, and optical fibers rush toward the lens.](docs/soft-fault.jpg)
 
 *Soft Fault* · 35.2 seconds · The film that inspired TARDI. On the opening clicks, Vela’s eyes shift. On a low kick, the pendant grows legs. When her cheek swells, 32 gold threads reach out to feel it. [Film credits](#soft-fault-credits)
 
-## Start with your song
+## Choose a starting prompt
 
-Open an empty folder in Codex, Claude Code, Cursor or another coding agent with terminal access. Drop in your song or point the agent to a local file. **Copy this prompt** to start with the music alone.
+| [Bring a song](#bring-a-song) | [Create a song](#create-a-song) |
+| --- | --- |
+| Start with a recording. Map its sounds to gestures, camera moves, cuts and shader reactions. | Start with an idea. Develop the visuals and music together, compare mixes and choose a master. |
+
+Open an empty folder in Codex, Claude Code, Cursor or another coding agent with terminal access. Copy **one** of the prompts below into the chat.
+
+<a id="start-with-your-song"></a>
+
+## Bring a song
+
+Drop your track into the folder or give the agent a local path. You can start without footage.
 
 ```text
 Help me direct an original short music film around my song. I may
@@ -53,7 +63,57 @@ numbered recipes and renders so we can return to any approved cut.
 Ask before uploading my material, spending money or publishing.
 ```
 
-Still looking for a song? Use the [blank-folder prompt](START_HERE.md#start-from-an-empty-folder) to develop the concept, imagery and music together.
+## Create a song
+
+No song, images or footage required. Start with a feeling, a line of dialogue or a movement you can picture. Suno is optional. Your agent can prepare prompts for you to use separately or help you build a score locally.
+
+```text
+Help me direct an original short music film from scratch. I don't
+have a song yet. Let's develop the sound and imagery together so
+each can influence the other.
+
+Clone https://github.com/grokklyrob/tardi-film.git into toolkit/
+if it isn't already here. Read its AGENTS.md, START_HERE.md and
+.agents/skills/tardi-film/SKILL.md, including the direction and shader
+guides. Run toolkit commands from that checkout. Keep my film in a
+separate folder beside it.
+
+Start by asking what I want the audience to feel, see or hear.
+Wait for my answer before generating anything. If I'm unsure, pitch
+three treatments, each with an opening image, a signature sound and
+a physical reaction. Choose the duration and framing with me.
+
+1. Write a short musical brief. Describe the pulse, textures, voice,
+   dynamic contrasts and silences. Pair each key sound with a visual
+   event. What could a whisper move that a kick drum couldn't?
+
+2. Write original lyrics if they fit, a detailed Suno style prompt
+   and a list of sounds to avoid. If a Suno connector is available,
+   offer to use it. Otherwise give me copy-ready prompts or propose
+   a local instrumental sketch. Compare takes against the film idea.
+
+3. Preserve the chosen recording. Explore custom sound design with
+   Python or C++ where useful. Try synthesized percussion, bass,
+   spatial effects or a recurring texture. Let me hear numbered
+   mixes against the original at matched loudness. Wait for my
+   approval of the master before locking the choreography.
+
+4. Use uv run tardi drive on the master. Map hits, breaths, lyrics,
+   changes in texture and silence to times and frames. Flag uncertain
+   cues. Plan the performance, camera and cuts alongside the shader.
+   Help me write Midjourney and image-to-video prompts as needed.
+
+5. Design a custom audio-reactive GLSL shader as a second performer.
+   Choose a mathematical form, attach it to the moving scene and
+   let the music change its shape, light and behavior. Show a short
+   clean shot and its composite side by side with the approved song.
+   Wait for feedback before expanding to the full film.
+
+Keep decisions in CURRENT.md and the next test in ROADMAP.md. Save
+numbered mixes, recipes and renders. Verify the final picture and
+audio sync. Ask before uploading my material, spending money or
+publishing.
+```
 
 ## Give each sound a job
 

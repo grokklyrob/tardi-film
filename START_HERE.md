@@ -1,6 +1,10 @@
 # From a prompt to a film
 
-Use a coding agent that can read files and run terminal commands. If you have a track, [start with your song](README.md#start-with-your-song). If you already have footage and music, [jump to the footage prompt](#direct-your-own-film).
+Use a coding agent that can read files and run terminal commands. Choose the prompt that fits what you have.
+
+- [Bring a song](README.md#bring-a-song) to plan a film around an existing track.
+- [Create a song](README.md#create-a-song) to develop the score and visuals together.
+- [Bring footage and music](#direct-your-own-film) to go straight to a motion test.
 
 ## Start from an empty folder
 
