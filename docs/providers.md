@@ -32,3 +32,7 @@ uv run tardi status work/take01.receipt.json
 Only run status again if the job is still pending. The usual video result is an expiring URL. For other output formats, use the provider dashboard. Save the original returned video under work/ and review it before referencing it in a recipe. Never publish signed URLs or send the API token to a media URL.
 
 If the submission times out, the receipt is uncertain. Check provider history and charges before deciding whether to submit again. Reusing a receipt path is blocked. A different receipt path can incur a duplicate charge. Tests use mocked responses. No paid generation is part of CI.
+
+## ComfyUI is optional
+
+TARDI doesn't include or require [ComfyUI](https://github.com/Comfy-Org/ComfyUI), and no ComfyUI output appears in *Soft Fault*. Consider it if you already run local models, need footage to stay on your machine, or want pose, depth or mask control. Export a clip and use it in TARDI like any other footage.

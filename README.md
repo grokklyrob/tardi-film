@@ -178,7 +178,7 @@ These credits describe the making of *Soft Fault*. The [Halation demo](examples/
 - **Music** · The score, *Vigil*, began with a [Suno](https://suno.com/) take. Custom Python and C++ processing added percussion, bass and a synthesized choir.
 - **Effects and editing** · Custom Python, C++, [OpenCV](https://github.com/opencv/opencv) and GLSL handled facial deformation, tracking, lighting and audio-reactive compositing. [FFmpeg](https://ffmpeg.org/) handled encoding and media checks. [OpenAI Codex](https://openai.com/codex/) and [Claude Opus 5.6](https://www.anthropic.com/claude/opus) assisted development in [T3 Code](https://t3.codes/).
 
-**Research and experiments** · Thanks to SYSTMS for [ComfyUI-SYSTMS-Pose](https://github.com/systms-ai/ComfyUI-SYSTMS-Pose). We tested its facial motion and lip-sync tools, then compared motion guides using [ComfyUI](https://github.com/Comfy-Org/ComfyUI) and [Wan 2.1 VACE](https://github.com/ali-vilab/VACE). The finished film used a custom pressure model for the fingertip contact. The local Wan test renders stayed out of the final cut.
+**Research only** · Thanks to SYSTMS for [SYSTMS-Pose](https://github.com/systms-ai/ComfyUI-SYSTMS-Pose). We tested its facial motion and lip-sync tools during development. None of that output appears in the finished film.
 
 ## Ownership
 
